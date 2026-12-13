@@ -7,8 +7,29 @@ const tasks = document.querySelector("#tasks");
 const search = document.querySelector("#task-search");
 const statusFilter = document.querySelector("#status-filter");
 const storageError = document.querySelector("#storage-error");
+const demoButton = document.querySelector("#load-demo");
 const storageKey = "task-tracker.tasks";
 const priorityLabels = { low: "Низкий", medium: "Средний", high: "Высокий" };
+const demoTasks = [
+  {
+    title: "Уточнить сроки по заявке",
+    description: "Ответить клиенту и согласовать дату сдачи.",
+    priority: "high",
+    done: false,
+  },
+  {
+    title: "Подготовить черновик макета",
+    description: "Собрать первый вариант страницы для обсуждения.",
+    priority: "medium",
+    done: false,
+  },
+  {
+    title: "Разобрать материалы клиента",
+    description: "Сохранить присланные фотографии и тексты.",
+    priority: "low",
+    done: true,
+  },
+];
 let savedTasks = loadTasks();
 
 function loadTasks() {
@@ -50,6 +71,7 @@ function renderTasks() {
   document.querySelector("#done-count").textContent = allTasks.filter((task) => task.done).length;
   document.querySelector("#empty").hidden = allTasks.length > 0;
   document.querySelector("#no-results").hidden = allTasks.length === 0 || visibleTasks.length > 0;
+  demoButton.disabled = savedTasks === null;
 }
 
 function refreshAfterAction(card) {
@@ -61,6 +83,23 @@ function refreshAfterAction(card) {
 
 search.addEventListener("input", renderTasks);
 statusFilter.addEventListener("change", renderTasks);
+
+demoButton.addEventListener("click", () => {
+  if (!savedTasks || savedTasks.length > 0) return;
+
+  // Список мог измениться в другой вкладке.
+  savedTasks = loadTasks();
+  if (!savedTasks || savedTasks.length > 0) {
+    renderTasks();
+    return;
+  }
+  if (!saveTasks(demoTasks)) return;
+
+  search.value = "";
+  statusFilter.value = "all";
+  renderTasks();
+  search.focus();
+});
 
 function clearError() {
   error.textContent = "";
@@ -106,7 +145,7 @@ function createCard(task) {
   const heading = document.createElement("h2");
   heading.textContent = task.title;
   const badge = document.createElement("span");
-  badge.className = task.priority;
+  badge.className = `priority-badge ${task.priority}`;
   badge.textContent = priorityLabels[task.priority];
   card.append(heading, badge);
 
