@@ -19,9 +19,27 @@
   </header>
   <main class="container">
     <h1>Задачи и заявки <span id="count">0</span></h1>
-    <section class="panel" aria-label="Список задач и заявок">
-      <ul id="tasks"></ul>
-      <div id="empty">
+    <form class="panel" id="task-form" novalidate>
+      <h2>Новая задача</h2>
+      <label for="title">Название</label>
+      <input id="title" required aria-describedby="title-error" placeholder="Например, подготовить макет">
+      <p id="title-error" role="alert"></p>
+      <label for="description">Краткое описание (необязательно)</label>
+      <textarea id="description" rows="2" placeholder="Что нужно сделать?"></textarea>
+      <div class="actions">
+        <label>Приоритет
+          <select id="priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+          </select>
+        </label>
+        <button type="submit">Добавить</button>
+      </div>
+    </form>
+    <section aria-label="Список задач и заявок">
+      <ul id="tasks" aria-live="polite"></ul>
+      <div class="panel" id="empty">
         <svg width="164" height="124" viewBox="0 0 164 124" aria-hidden="true">
           <circle cx="82" cy="61" r="55" fill="#edf7f1"/>
           <ellipse cx="82" cy="106" rx="60" ry="6" fill="#d9eae2"/>

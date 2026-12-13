@@ -32,7 +32,7 @@ header {
 }
 
 h1 {
-  margin: clamp(32px, 6vw, 64px) 0 24px;
+  margin: 28px 0 20px;
   font-size: clamp(24px, 5vw, 36px);
   letter-spacing: -0.03em;
 }
@@ -53,13 +53,15 @@ h1 {
 }
 
 #tasks {
+  display: grid;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 #empty {
-  padding: clamp(48px, 9vw, 92px) 24px;
+  padding: 28px 24px;
   text-align: center;
 }
 
@@ -71,4 +73,110 @@ h2 {
 p {
   margin: 0;
   color: #60716b;
+}
+
+section {
+  margin: 24px 0 48px;
+}
+
+form, #tasks li {
+  padding: clamp(18px, 4vw, 28px);
+}
+
+form h2, #tasks h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input, textarea, select, button {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #becdc6;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 400 16px/1.5 "Segoe UI", Arial, sans-serif;
+  background: white;
+  color: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+:focus-visible {
+  outline: 2px solid #146855;
+  outline-offset: 2px;
+}
+
+#title-error {
+  color: #ab3028;
+  font-size: 14px;
+}
+
+input[aria-invalid="true"] {
+  border-color: #ab3028;
+}
+
+.actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.actions label {
+  width: 200px;
+}
+
+button {
+  width: auto;
+  padding-inline: 32px;
+  background: #146855;
+  border-color: transparent;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #105341;
+}
+
+#tasks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 16px;
+  overflow-wrap: anywhere;
+}
+
+#tasks p {
+  grid-column: 1 / -1;
+  white-space: pre-wrap;
+}
+
+#tasks span {
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.low { background: #dcefe6; color: #146855; }
+.medium { background: #fff1cc; color: #805100; }
+.high { background: #ffe6e3; color: #a22d23; }
+
+@media (max-width: 480px) {
+  .actions { flex-direction: column; }
+  .actions label, button { width: 100%; }
+  #tasks li { grid-template-columns: 1fr; justify-items: start; }
 }
