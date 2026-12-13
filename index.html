@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Задачи и заявки — Мой трекер</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#146855"/>
+        <path d="m9 17 5 5 11-11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Мой трекер
+    </div>
+  </header>
+  <main class="container">
+    <h1>Задачи и заявки <span id="count">0</span></h1>
+    <section class="panel" aria-label="Список задач и заявок">
+      <ul id="tasks"></ul>
+      <div id="empty">
+        <svg width="164" height="124" viewBox="0 0 164 124" aria-hidden="true">
+          <circle cx="82" cy="61" r="55" fill="#edf7f1"/>
+          <ellipse cx="82" cy="106" rx="60" ry="6" fill="#d9eae2"/>
+          <g stroke="#22594e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M29 77 45 45H119L135 77V96H29Z" fill="#71bba2"/>
+            <g transform="rotate(-9 82 55)">
+              <rect x="54" y="20" width="56" height="69" rx="6" fill="white"/>
+              <path d="m65 37 4 4 8-9" fill="none" stroke="#168366" stroke-width="3"/>
+              <path d="M66 51H98M66 61H89" stroke="#a2c6b8" stroke-width="3"/>
+            </g>
+            <path d="M29 76H62Q66 76 67 81Q69 88 76 88H88Q95 88 97 81Q98 76 102 76H135V97Q135 105 127 105H37Q29 105 29 97Z" fill="#b0e5cd"/>
+            <path d="M129 14Q130 24 139 25Q130 26 129 36Q128 26 119 25Q128 24 129 14Z" fill="#ffcd64" stroke="#d89729" stroke-width="1.5"/>
+            <path d="m34 34-6-6m14 1-1-8m-12 22-8-1" stroke="#e8aa3b" stroke-width="3"/>
+          </g>
+        </svg>
+        <h2>Список пока пуст</h2>
+        <p>Здесь появятся ваши задачи и заявки от клиентов.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
