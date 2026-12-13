@@ -117,9 +117,13 @@ textarea {
   outline-offset: 2px;
 }
 
-#title-error {
+#title-error, #storage-error {
   color: #ab3028;
   font-size: 14px;
+}
+
+#storage-error:not(:empty) {
+  margin-top: 12px;
 }
 
 input[aria-invalid="true"] {
@@ -175,8 +179,37 @@ button:hover {
 .medium { background: #fff1cc; color: #805100; }
 .high { background: #ffe6e3; color: #a22d23; }
 
+.task-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.task-status {
+  background: #eef2f0;
+}
+
+.task-actions button {
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.delete-task {
+  background: white;
+  border-color: #e6beba;
+  color: #a22d23;
+}
+
+.delete-task:hover {
+  background: #ffe6e3;
+}
+
 @media (max-width: 480px) {
   .actions { flex-direction: column; }
-  .actions label, button { width: 100%; }
+  .actions label, .actions button { width: 100%; }
   #tasks li { grid-template-columns: 1fr; justify-items: start; }
 }
