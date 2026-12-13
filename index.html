@@ -18,7 +18,7 @@
     </div>
   </header>
   <main class="container">
-    <h1>Задачи и заявки <span id="count">0</span></h1>
+    <h1>Задачи и заявки</h1>
     <form class="panel" id="task-form" novalidate>
       <h2>Новая задача</h2>
       <label for="title">Название</label>
@@ -39,7 +39,27 @@
     </form>
     <p id="storage-error" role="alert"></p>
     <section aria-label="Список задач и заявок">
+      <div class="panel task-toolbar">
+        <label for="task-search">Поиск по названию
+          <input id="task-search" type="search" placeholder="Введите название задачи">
+        </label>
+        <label for="status-filter">Статус
+          <select id="status-filter">
+            <option value="all">Все</option>
+            <option value="active">В работе</option>
+            <option value="done">Готово</option>
+          </select>
+        </label>
+        <p class="task-stats" aria-live="polite">
+          <span>Всего задач <strong id="count">0</strong></span>
+          <span>Выполнено <strong id="done-count">0</strong></span>
+        </p>
+      </div>
       <ul id="tasks" aria-live="polite"></ul>
+      <div class="panel" id="no-results" role="status" hidden>
+        <h2>Подходящих задач пока нет</h2>
+        <p>Попробуйте изменить запрос или выбрать другой статус.</p>
+      </div>
       <div class="panel" id="empty">
         <svg width="164" height="124" viewBox="0 0 164 124" aria-hidden="true">
           <circle cx="82" cy="61" r="55" fill="#edf7f1"/>

@@ -4,6 +4,8 @@ const description = document.querySelector("#description");
 const priority = document.querySelector("#priority");
 const error = document.querySelector("#title-error");
 const tasks = document.querySelector("#tasks");
+const search = document.querySelector("#task-search");
+const statusFilter = document.querySelector("#status-filter");
 const storageError = document.querySelector("#storage-error");
 const storageKey = "task-tracker.tasks";
 const priorityLabels = { low: "Низкий", medium: "Средний", high: "Высокий" };
@@ -33,11 +35,32 @@ function saveTasks(nextTasks) {
   return true;
 }
 
-function updateCount() {
-  const count = tasks.childElementCount;
-  document.querySelector("#count").textContent = count;
-  document.querySelector("#empty").hidden = count > 0;
+function renderTasks() {
+  const allTasks = savedTasks ?? [];
+  const query = search.value.trim().toLowerCase();
+  const status = statusFilter.value;
+  const visibleTasks = allTasks.filter((task) => {
+    const matchesTitle = task.title.toLowerCase().includes(query);
+    const matchesStatus = status === "all" || task.done === (status === "done");
+    return matchesTitle && matchesStatus;
+  });
+
+  tasks.replaceChildren(...visibleTasks.map(createCard));
+  document.querySelector("#count").textContent = allTasks.length;
+  document.querySelector("#done-count").textContent = allTasks.filter((task) => task.done).length;
+  document.querySelector("#empty").hidden = allTasks.length > 0;
+  document.querySelector("#no-results").hidden = allTasks.length === 0 || visibleTasks.length > 0;
 }
+
+function refreshAfterAction(card) {
+  const index = Array.from(tasks.children).indexOf(card);
+  renderTasks();
+  const nextCard = tasks.children[index] ?? tasks.lastElementChild;
+  (nextCard?.querySelector("button") ?? statusFilter).focus();
+}
+
+search.addEventListener("input", renderTasks);
+statusFilter.addEventListener("change", renderTasks);
 
 function clearError() {
   error.textContent = "";
@@ -71,8 +94,7 @@ form.addEventListener("submit", (event) => {
   };
   if (!saveTasks([task, ...savedTasks])) return;
 
-  tasks.prepend(createCard(task));
-  updateCount();
+  renderTasks();
   form.reset();
   title.focus();
 });
@@ -98,42 +120,31 @@ function createCard(task) {
   actions.className = "task-actions";
   const status = document.createElement("span");
   status.className = "task-status";
+  status.textContent = task.done ? "Готово" : "В работе";
   const toggleButton = document.createElement("button");
   toggleButton.type = "button";
+  toggleButton.textContent = task.done ? "Вернуть в работу" : "Отметить готовой";
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
   deleteButton.className = "delete-task";
   deleteButton.textContent = "Удалить";
 
-  function updateStatus() {
-    status.textContent = task.done ? "Готово" : "В работе";
-    toggleButton.textContent = task.done ? "Вернуть в работу" : "Отметить готовой";
-  }
-
   toggleButton.addEventListener("click", () => {
     const updatedTask = { ...task, done: !task.done };
     const nextTasks = savedTasks.map((item) => item === task ? updatedTask : item);
     if (!saveTasks(nextTasks)) return;
-    task = updatedTask;
-    updateStatus();
+    refreshAfterAction(card);
   });
 
   deleteButton.addEventListener("click", () => {
     if (!window.confirm(`Удалить задачу «${task.title}»?`)) return;
     if (!saveTasks(savedTasks.filter((item) => item !== task))) return;
-    const neighbor = card.nextElementSibling ?? card.previousElementSibling;
-    card.remove();
-    updateCount();
-    (neighbor?.querySelector("button") ?? title).focus();
+    refreshAfterAction(card);
   });
 
-  updateStatus();
   actions.append(status, toggleButton, deleteButton);
   card.append(actions);
   return card;
 }
 
-for (const task of savedTasks ?? []) {
-  tasks.append(createCard(task));
-}
-updateCount();
+renderTasks();
